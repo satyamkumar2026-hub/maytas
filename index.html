@@ -7,10 +7,1483 @@
   <meta name="description" content="One app, two financial lifestyles: simple, affordable budgeting and savings built for Indian college students and young professionals." />
   
   <!-- Tailwind CSS -->
-…            </tbody>
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              300: '#5eead4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+            emeraldAccent: {
+              500: '#10b981',
+              600: '#059669',
+            },
+            navy: {
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#020617',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
+            'card': '0 4px 24px -4px rgba(15, 23, 42, 0.06)',
+            'glow': '0 0 35px -5px rgba(13, 148, 136, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #0F172A;
+      background-color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .rupee-pattern {
+      background-image: radial-gradient(rgba(13, 148, 136, 0.12) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+    }
+    .fade-up {
+      animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Custom subtle range slider */
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #0D9488;
+      cursor: pointer;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.4);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- =========================================================
+       1. STICKY GLASSMORPHIC NAVIGATION BAR
+  ========================================================== -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-slate-200/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-emeraldAccent-600 flex items-center justify-center text-white font-display font-extrabold text-xl shadow-md group-hover:scale-105 transition-transform">
+            ₹
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-extrabold text-xl tracking-tight text-navy-900 leading-none">
+              Spend<span class="text-brand-600">Sutra</span>
+            </span>
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mt-0.5">
+              Smart Bharat Finance
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600">
+          <a href="#problem" class="hover:text-brand-600 transition-colors">Problem</a>
+          <a href="#two-modes" class="hover:text-brand-600 transition-colors">Two Modes</a>
+          <a href="#features" class="hover:text-brand-600 transition-colors">Features & Edge</a>
+          <a href="#pricing" class="hover:text-brand-600 transition-colors">Pricing</a>
+          <a href="#simulator" class="hover:text-brand-600 transition-colors flex items-center gap-1.5 text-brand-700 font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emeraldAccent-500 animate-pulse"></span>
+            Interactive Demo
+          </a>
+        </nav>
+
+        <!-- CTA & Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#pilot-signup" class="hidden sm:inline-flex items-center gap-2 bg-navy-900 hover:bg-brand-600 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition-all duration-200 hover:shadow-md">
+            <span>Join Pilot</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-colors">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+      <a href="#problem" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">The Problem</a>
+      <a href="#two-modes" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">Two Modes, One App</a>
+      <a href="#features" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">Features & Edge</a>
+      <a href="#pricing" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">Pricing (₹0 – ₹99)</a>
+      <a href="#simulator" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-brand-700 bg-brand-50/70">Interactive Budget Demo</a>
+      <div class="pt-2">
+        <a href="#pilot-signup" class="mobile-link block w-full text-center bg-brand-600 text-white font-semibold py-3 rounded-xl shadow-sm">
+          Join 500-User Early Access Pilot
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. HERO SECTION WITH LIVE INTERACTIVE APP MOCKUP
+  ========================================================== -->
+  <section class="relative pt-10 pb-16 md:pt-16 md:pb-24 rupee-pattern overflow-hidden">
+    <!-- Subtle Ambient Gradient Blobs -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-brand-200/30 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-32 -right-24 w-96 h-96 bg-emerald-200/30 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Left Copy Column -->
+        <div class="lg:col-span-6 text-center lg:text-left space-y-6">
+          <!-- Trust Pill Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-brand-200 shadow-sm text-xs sm:text-sm font-semibold text-brand-800">
+            <span>Made for India 🇮🇳</span>
+            <span class="text-slate-300">|</span>
+            <span class="text-emeraldAccent-600 flex items-center gap-1">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              DPDP Compliant & Ad-Free
+            </span>
+          </div>
+
+          <!-- Main Headline -->
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-navy-900 tracking-tight leading-[1.12]">
+            Your money, <br class="hidden sm:inline" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-emeraldAccent-600">
+              your goals,
+            </span> your control.
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
+            <strong class="text-navy-900 font-semibold">One app, two financial lifestyles:</strong> simple, affordable budgeting and savings built for Indian college students and young professionals. Stop month-end money stress before it starts.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a href="#simulator" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-brand-600/25 transition-all hover:-translate-y-0.5">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Try Interactive App Preview</span>
+            </a>
+            <a href="#pilot-signup" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-navy-900 border border-slate-200 font-semibold px-6 py-3.5 rounded-xl shadow-sm transition-all">
+              <span>Join 500-User Pilot</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </a>
+          </div>
+
+          <!-- Key Proof Strip -->
+          <div class="pt-4 grid grid-cols-3 gap-4 border-t border-slate-200/80 max-w-lg mx-auto lg:mx-0 text-left">
+            <div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-navy-900">₹0 – ₹99</div>
+              <div class="text-xs text-slate-500">Pocket-friendly plans</div>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-brand-600">2 Modes</div>
+              <div class="text-xs text-slate-500">Student & Salaried</div>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-navy-900">100%</div>
+              <div class="text-xs text-slate-500">Ad-free trust first</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Hero App Mockup Card -->
+        <div class="lg:col-span-6">
+          <div class="max-w-md mx-auto bg-white rounded-3xl shadow-soft border border-slate-200/90 p-5 sm:p-6 relative">
+            
+            <!-- Live Interactive Mode Switcher Inside Mockup -->
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-brand-600 animate-ping"></span>
+                Live Preview
+              </span>
+              <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200/70" role="tablist">
+                <button id="hero-btn-student" onclick="setHeroMode('student')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-brand-700 shadow-sm">
+                  🎓 Student (₹8k)
+                </button>
+                <button id="hero-btn-pro" onclick="setHeroMode('pro')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-navy-900">
+                  💼 Pro (₹35k)
+                </button>
+              </div>
+            </div>
+
+            <!-- Phone Screen Container -->
+            <div id="hero-mockup-content" class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/70 space-y-4 transition-all duration-300">
+              <!-- Top Wallet Header -->
+              <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-brand-900 rounded-2xl p-4 text-white shadow-md">
+                <div class="flex items-center justify-between text-xs text-slate-300 mb-1">
+                  <span id="hero-mode-label">Student Pocket-Money Mode</span>
+                  <span id="hero-days-left" class="bg-white/15 text-teal-200 px-2 py-0.5 rounded-md font-medium">12 days left</span>
+                </div>
+                <div class="flex items-baseline justify-between mt-1">
+                  <div>
+                    <div class="text-[11px] text-slate-300">Safe to Spend Left</div>
+                    <div id="hero-balance" class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-white">₹3,450</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-[11px] text-slate-300">Daily Limit</div>
+                    <div id="hero-daily" class="font-display font-bold text-base text-teal-300">₹287 / day</div>
+                  </div>
+                </div>
+                <!-- Progress Bar -->
+                <div class="mt-3.5">
+                  <div class="flex justify-between text-[11px] text-slate-300 mb-1">
+                    <span id="hero-spent-text">Spent: ₹4,550 of ₹8,000</span>
+                    <span id="hero-pct-text">57%</span>
+                  </div>
+                  <div class="w-full h-2 bg-white/15 rounded-full overflow-hidden">
+                    <div id="hero-progress-bar" class="h-full bg-gradient-to-r from-teal-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 57%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Smart Alert Banner -->
+              <div id="hero-alert-box" class="flex items-start gap-2.5 bg-amber-50 border border-amber-200/80 rounded-xl p-3 text-xs text-amber-900">
+                <i data-lucide="bell-ring" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                <p id="hero-alert-text"><strong>Hostel Split Reminder:</strong> Aman owes ₹420 for shared Wi-Fi & snacks. Tap to settle.</p>
+              </div>
+
+              <!-- Category Breakdown -->
+              <div>
+                <div class="flex items-center justify-between text-xs font-bold text-navy-900 mb-2.5">
+                  <span>Top Categories This Month</span>
+                  <span class="text-brand-600">On Track ✓</span>
+                </div>
+                <div id="hero-categories" class="space-y-2">
+                  <!-- Populated dynamically by JS -->
+                </div>
+              </div>
+
+              <!-- Active Savings Goal -->
+              <div class="bg-white rounded-xl p-3.5 border border-slate-200/80 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div id="hero-goal-icon" class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center text-lg">
+                    🎒
+                  </div>
+                  <div>
+                    <div id="hero-goal-title" class="text-xs font-bold text-navy-900">Manali Semester Trip</div>
+                    <div id="hero-goal-sub" class="text-[11px] text-slate-500">₹2,800 saved of ₹4,000 goal</div>
+                  </div>
+                </div>
+                <span id="hero-goal-badge" class="text-xs font-extrabold text-emeraldAccent-600 bg-emerald-50 px-2.5 py-1 rounded-lg">
+                  70%
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. THE REAL-LIFE PROBLEM SECTION (RELATABLE PERSONAS)
+  ========================================================== -->
+  <section id="problem" class="py-16 sm:py-24 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full">
+          The Everyday Reality
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
+          "Money runs out. Nobody knows where it went."
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          Different incomes, the exact same root problem: zero daily tracking, blurred shared expenses, and month-end stress.
+        </p>
+      </div>
+
+      <!-- 3 Persona Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Persona 1: Rahul -->
+        <div class="bg-slate-50 rounded-2xl p-6 sm:p-7 border border-slate-200/80 hover:border-brand-300 hover:shadow-card transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center font-display font-bold text-lg">
+                  R
+                </div>
+                <div>
+                  <h3 class="font-bold text-lg text-navy-900">Rahul</h3>
+                  <p class="text-xs font-medium text-slate-500">College Student • Age 20</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold bg-white border border-slate-200 text-navy-800 px-3 py-1 rounded-xl shadow-2xs">
+                ₹8,000 / mo
+              </span>
+            </div>
+            <p class="text-slate-700 text-sm leading-relaxed mb-4">
+              Gets <strong class="text-navy-900">₹8,000 pocket money</strong> every month, yet it finishes in just <strong class="text-rose-600">20 days</strong>. Small UPI payments on chai, snacks, and auto rides add up silently.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200/70 flex items-center gap-2 text-xs font-semibold text-rose-600">
+            <i data-lucide="alert-circle" class="w-4 h-4"></i>
+            <span>Pain: No daily tracking, no monthly budget</span>
+          </div>
+        </div>
+
+        <!-- Persona 2: Priya -->
+        <div class="bg-slate-50 rounded-2xl p-6 sm:p-7 border border-slate-200/80 hover:border-brand-300 hover:shadow-card transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-display font-bold text-lg">
+                  P
+                </div>
+                <div>
+                  <h3 class="font-bold text-lg text-navy-900">Priya</h3>
+                  <p class="text-xs font-medium text-slate-500">IT Professional • Age 24</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold bg-white border border-slate-200 text-navy-800 px-3 py-1 rounded-xl shadow-2xs">
+                ₹35,000 / mo
+              </span>
+            </div>
+            <p class="text-slate-700 text-sm leading-relaxed mb-4">
+              Earns a <strong class="text-navy-900">₹35,000 salary</strong> in NCR, yet struggles to save a single rupee after PG rent, electricity bills, EMIs, and weekend lifestyle spends.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200/70 flex items-center gap-2 text-xs font-semibold text-rose-600">
+            <i data-lucide="alert-circle" class="w-4 h-4"></i>
+            <span>Pain: Zero emergency fund or saving habit</span>
+          </div>
+        </div>
+
+        <!-- Persona 3: Aman -->
+        <div class="bg-slate-50 rounded-2xl p-6 sm:p-7 border border-slate-200/80 hover:border-brand-300 hover:shadow-card transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center font-display font-bold text-lg">
+                  A
+                </div>
+                <div>
+                  <h3 class="font-bold text-lg text-navy-900">Aman</h3>
+                  <p class="text-xs font-medium text-slate-500">Hostel Resident • Age 21</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold bg-white border border-slate-200 text-navy-800 px-3 py-1 rounded-xl shadow-2xs">
+                Shared PG
+              </span>
+            </div>
+            <p class="text-slate-700 text-sm leading-relaxed mb-4">
+              Constantly <strong class="text-navy-900">mixes personal and shared roommate expenses</strong>—groceries, Wi-Fi, late-night orders—so he never knows his true personal spending.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200/70 flex items-center gap-2 text-xs font-semibold text-rose-600">
+            <i data-lucide="alert-circle" class="w-4 h-4"></i>
+            <span>Pain: Splitwise tracks IOUs, not his budget</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Pain Summary Chips -->
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-xs sm:text-sm font-medium text-slate-600">
+        <span class="bg-slate-100 px-3.5 py-1.5 rounded-xl">❌ No daily tracking</span>
+        <span class="bg-slate-100 px-3.5 py-1.5 rounded-xl">❌ Cash gone before month-end</span>
+        <span class="bg-slate-100 px-3.5 py-1.5 rounded-xl">❌ No split across food, rent & travel</span>
+        <span class="bg-slate-100 px-3.5 py-1.5 rounded-xl">❌ No saving habit</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. CORE INNOVATION: TWO MODES, ONE APP (INTERACTIVE SWITCHER)
+  ========================================================== -->
+  <section id="two-modes" class="py-16 sm:py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center space-y-3 mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-100/70 px-3 py-1 rounded-full">
+          Our Core Innovation
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
+          Two Modes, One App. Built for Your Life Stage.
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          A college student doesn't need complex tax jargon, and a first-job earner needs more than a basic piggy bank. Switch modes seamlessly as you grow.
+        </p>
+      </div>
+
+      <!-- Interactive Toggle Pill -->
+      <div class="flex justify-center mb-10">
+        <div class="inline-flex bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+          <button id="mode-tab-student" onclick="switchInnovationMode('student')" class="flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl text-sm font-bold transition-all bg-brand-600 text-white shadow-md">
+            <span>🎓 Student Mode</span>
+            <span class="hidden sm:inline text-xs font-normal opacity-90">(Ages 18–25)</span>
+          </button>
+          <button id="mode-tab-pro" onclick="switchInnovationMode('pro')" class="flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-navy-900">
+            <span>💼 Professional Mode</span>
+            <span class="hidden sm:inline text-xs font-normal opacity-75">(Ages 22–35)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Mode Showcase Panel -->
+      <div id="innovation-panel" class="bg-white rounded-3xl border border-slate-200/90 shadow-soft p-6 sm:p-10 lg:p-12 transition-all">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          
+          <!-- Left Description -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-brand-50 text-brand-700 text-xs font-bold">
+              <i id="inn-badge-icon" data-lucide="graduation-cap" class="w-4 h-4"></i>
+              <span id="inn-badge-text">Designed for 80–100 Lakh Indian College Students</span>
+            </div>
+
+            <h3 id="inn-headline" class="text-2xl sm:text-3xl font-extrabold text-navy-900">
+              "Make your pocket money last longer."
+            </h3>
+
+            <p id="inn-desc" class="text-slate-600 text-base leading-relaxed">
+              Whether you manage ₹5,000 or ₹12,000 a month from home or scholarships, Student Mode turns chaotic UPI spends and hostel splits into a stress-free daily allowance.
+            </p>
+
+            <!-- 3 Key Pillars List -->
+            <div id="inn-pillars" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Right Interactive Visual Card -->
+          <div class="lg:col-span-5">
+            <div id="inn-visual-card" class="bg-gradient-to-br from-brand-50 via-white to-emerald-50/70 rounded-2xl p-6 border border-brand-200/70 space-y-4">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. FOUR CORE FEATURES & COMPETITIVE EDGE
+  ========================================================== -->
+  <section id="features" class="py-16 sm:py-24 bg-white border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Heading -->
+      <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full">
+          Simple, Fast & Actionable
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
+          Everything you need to master your money
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          No overwhelming charts or cluttered bank ads—just four crisp tools designed to build a lifelong saving habit.
+        </p>
+      </div>
+
+      <!-- 4 Feature Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+        <!-- Feature 1 -->
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-card hover:border-brand-300 transition-all group">
+          <div class="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center mb-5 shadow-sm group-hover:scale-105 transition-transform">
+            <i data-lucide="zap" class="w-6 h-6"></i>
+          </div>
+          <div class="text-xs font-bold text-brand-600 mb-1">01 • TRACK</div>
+          <h3 class="font-bold text-lg text-navy-900 mb-2">Easy Expense Tracking</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Log food, travel, rent, shopping, and entertainment in under 5 seconds—plus tag shared hostel/PG splits effortlessly.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-card hover:border-brand-300 transition-all group">
+          <div class="w-12 h-12 rounded-2xl bg-emeraldAccent-600 text-white flex items-center justify-center mb-5 shadow-sm group-hover:scale-105 transition-transform">
+            <i data-lucide="pie-chart" class="w-6 h-6"></i>
+          </div>
+          <div class="text-xs font-bold text-emeraldAccent-600 mb-1">02 • BUDGET</div>
+          <h3 class="font-bold text-lg text-navy-900 mb-2">Smart Budgeting</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Set a monthly pocket-money or salary budget and instantly see your daily safe-to-spend balance remaining.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-card hover:border-brand-300 transition-all group">
+          <div class="w-12 h-12 rounded-2xl bg-navy-900 text-white flex items-center justify-center mb-5 shadow-sm group-hover:scale-105 transition-transform">
+            <i data-lucide="target" class="w-6 h-6"></i>
+          </div>
+          <div class="text-xs font-bold text-navy-700 mb-1">03 • SAVE</div>
+          <h3 class="font-bold text-lg text-navy-900 mb-2">Savings Goals</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Create dedicated goal buckets for trips, upskilling courses, gadgets, an emergency fund, or your first SIP.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-card hover:border-brand-300 transition-all group">
+          <div class="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center mb-5 shadow-sm group-hover:scale-105 transition-transform">
+            <i data-lucide="bell-ring" class="w-6 h-6"></i>
+          </div>
+          <div class="text-xs font-bold text-teal-600 mb-1">04 • INSIGHTS</div>
+          <h3 class="font-bold text-lg text-navy-900 mb-2">Analysis & Alerts</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Spot overspending patterns early with gentle limit warnings, bill/EMI reminders, and actionable Indian saving tips.
+          </p>
+        </div>
+      </div>
+
+      <!-- Competitive Edge Comparison Table -->
+      <div class="bg-navy-900 rounded-3xl p-6 sm:p-10 text-white shadow-soft">
+        <div class="max-w-3xl mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-teal-300 bg-white/10 px-3 py-1 rounded-full">
+            Why SpendSutra Wins
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold mt-3">
+            We don't compete on bank complexity. We win on life-stage fit & affordability.
+          </h3>
+          <p class="text-slate-300 text-sm sm:text-base mt-2">
+            Existing apps either overwhelm beginners with complex wealth dashboards or only track IOUs without a monthly budget.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-white/15">
+          <table class="w-full text-left border-collapse min-w-[600px]">
+            <thead>
+              <tr class="bg-white/10 text-xs uppercase tracking-wider text-teal-200">
+                <th class="py-3.5 px-4 font-bold">Existing App</th>
+                <th class="py-3.5 px-4 font-bold">Their Main Strength</th>
+                <th class="py-3.5 px-4 font-bold text-white bg-brand-600/40">SpendSutra's Edge ✨</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-sm">
+              <tr class="hover:bg-white/5 transition-colors">
+                <td class="py-3.5 px-4 font-bold text-white">Axio</td>
+                <td class="py-3.5 px-4 text-slate-300">Auto SMS expense tracking</td>
+                <td class="py-3.5 px-4 font-semibold text-teal-300 bg-brand-600/15">Dedicated Student & Professional modes</td>
+              </tr>
+              <tr class="hover:bg-white/5 transition-colors">
+                <td class="py-3.5 px-4 font-bold text-white">Fold</td>
+                <td class="py-3.5 px-4 text-slate-300">Automated bank syncing</td>
+                <td class="py-3.5 px-4 font-semibold text-teal-300 bg-brand-600/15">Simpler, daily budget-focused guidance</td>
+              </tr>
+              <tr class="hover:bg-white/5 transition-colors">
+                <td class="py-3.5 px-4 font-bold text-white">Money Manager</td>
+                <td class="py-3.5 px-4 text-slate-300">Detailed accounting reports</td>
+                <td class="py-3.5 px-4 font-semibold text-teal-300 bg-brand-600/15">Guided, income-based budgets without clutter</td>
+              </tr>
+              <tr class="hover:bg-white/5 transition-colors">
+                <td class="py-3.5 px-4 font-bold text-white">Wallet</td>
+                <td class="py-3.5 px-4 text-slate-300">Full financial planning</td>
+                <td class="py-3.5 px-4 font-semibold text-teal-300 bg-brand-600/15">Affordable (₹49/mo) & hyper India-focused</td>
+              </tr>
+              <tr class="hover:bg-white/5 transition-colors">
+                <td class="py-3.5 px-4 font-bold text-white">Splitwise</td>
+                <td class="py-3.5 px-4 text-slate-300">Shared roommate expenses</td>
+                <td class="py-3.5 px-4 font-semibold text-teal-300 bg-brand-600/15">Personal monthly budget + group costs in one app</td>
+              </tr>
+            </tbody>
           </table>
         </div>
       </div>
 
     </div>
   </section>
+
+  <!-- =========================================================
+       6. TRANSPARENT, STUDENT-FRIENDLY PRICING
+  ========================================================== -->
+  <section id="pricing" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl mx-auto text-center space-y-3 mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-100/70 px-3 py-1 rounded-full">
+          Honest Pricing • Zero Ads
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
+          Less than a cup of chai a week.
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          Start free forever. Upgrade only when you want unlimited goals, shared PG tools, and automated salary alerts.
+        </p>
+
+        <!-- Monthly / Annual Billing Switch -->
+        <div class="pt-4 flex items-center justify-center gap-3">
+          <span id="label-monthly" class="text-sm font-bold text-navy-900">Monthly</span>
+          <button id="billing-toggle" onclick="toggleBilling()" aria-label="Toggle Annual Billing" class="relative w-14 h-7 rounded-full bg-brand-600 transition-colors p-1 focus:outline-none">
+            <span id="billing-knob" class="block w-5 h-5 rounded-full bg-white shadow-sm transform transition-transform translate-x-0"></span>
+          </button>
+          <span id="label-annual" class="text-sm font-medium text-slate-500 flex items-center gap-1.5">
+            Annual
+            <span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+              Save ~32%
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <!-- 3 Pricing Tier Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+        
+        <!-- Tier 1: Free -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-xl text-navy-900">Free</h3>
+              <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">Starter</span>
+            </div>
+            <p class="text-sm text-slate-500 mb-6">Build the daily tracking habit with zero friction.</p>
+            <div class="mb-6">
+              <span class="font-display font-extrabold text-4xl text-navy-900">₹0</span>
+              <span class="text-sm text-slate-500 font-medium">/ forever</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-700 mb-8">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <span>Unlimited daily expense tracking</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <span>Basic monthly budget planner</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <span>1 active savings goal</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <span>100% ad-free, DPDP-safe experience</span>
+              </li>
+            </ul>
+          </div>
+          <a href="#pilot-signup" onclick="selectWaitlistRole('Student')" class="block w-full text-center py-3 px-4 rounded-xl border border-slate-300 hover:border-brand-600 hover:text-brand-700 font-bold text-sm text-navy-900 transition-colors">
+            Start Free in Pilot
+          </a>
+        </div>
+
+        <!-- Tier 2: Student Plus (Highlighted) -->
+        <div class="bg-white rounded-3xl p-7 border-2 border-brand-600 shadow-glow relative flex flex-col justify-between">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-600 to-emeraldAccent-600 text-white text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm">
+            Most Popular for Campus 🎓
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-xl text-navy-900">Student Plus</h3>
+              <span class="text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg">Ages 18–25</span>
+            </div>
+            <p class="text-sm text-slate-500 mb-6">Everything to make pocket money last & split PG costs.</p>
+            <div class="mb-6">
+              <span id="price-student" class="font-display font-extrabold text-4xl text-navy-900">₹49</span>
+              <span id="period-student" class="text-sm text-slate-500 font-medium">/ month</span>
+              <div id="subtext-student" class="text-xs text-emeraldAccent-600 font-semibold mt-1">
+                Or ₹399/year (save ₹189)
+              </div>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-700 mb-8">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <span><strong>Unlimited</strong> savings goals (trips, courses, gadgets)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <span><strong>Hostel & PG</strong> shared expense splits</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <span>Detailed category spending analysis</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <span>Smart daily pocket-money burn alerts</span>
+              </li>
+            </ul>
+          </div>
+          <a href="#pilot-signup" onclick="selectWaitlistRole('Student')" class="block w-full text-center py-3.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition-all">
+            Claim Student Plus Early Access
+          </a>
+        </div>
+
+        <!-- Tier 3: Professional Plus -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-xl text-navy-900">Professional Plus</h3>
+              <span class="text-xs font-bold text-navy-800 bg-slate-100 px-2.5 py-1 rounded-lg">Salaried 💼</span>
+            </div>
+            <p class="text-sm text-slate-500 mb-6">Complete salary, rent, EMI & emergency fund control.</p>
+            <div class="mb-6">
+              <span id="price-pro" class="font-display font-extrabold text-4xl text-navy-900">₹99</span>
+              <span id="period-pro" class="text-sm text-slate-500 font-medium">/ month</span>
+              <div id="subtext-pro" class="text-xs text-emeraldAccent-600 font-semibold mt-1">
+                Or ₹799/year (save ₹389)
+              </div>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-700 mb-8">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <span><strong>Full salary planner</strong> (50/30/20 or custom)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <span>Automated <strong>rent, bill & EMI reminders</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <span>Emergency fund & investment goal tracking</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <span>Priority monthly financial health reports</span>
+              </li>
+            </ul>
+          </div>
+          <a href="#pilot-signup" onclick="selectWaitlistRole('Young Professional')" class="block w-full text-center py-3 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition-colors">
+            Claim Professional Plus Access
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. INTERACTIVE MINI BUDGET SIMULATOR / CALCULATOR
+  ========================================================== -->
+  <section id="simulator" class="py-16 sm:py-24 bg-white border-t border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl mx-auto text-center space-y-3 mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full">
+          Interactive Sandbox
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
+          Test SpendSutra With Your Own Numbers
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          Pick your mode, enter your monthly pocket money or salary, log a sample expense, and see your safe daily limit in ₹.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 rounded-3xl border border-slate-200 p-6 sm:p-8 lg:p-10 shadow-soft">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          
+          <!-- Left Controls -->
+          <div class="lg:col-span-6 space-y-6">
+            <!-- Mode Select -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                1. Choose Your Lifestyle Mode
+              </label>
+              <div class="grid grid-cols-2 gap-3">
+                <button id="sim-mode-student" onclick="setSimMode('student')" class="py-3 px-4 rounded-xl font-bold text-sm border-2 border-brand-600 bg-brand-50 text-brand-800 flex items-center justify-center gap-2 transition-all">
+                  🎓 Student Mode
+                </button>
+                <button id="sim-mode-pro" onclick="setSimMode('pro')" class="py-3 px-4 rounded-xl font-bold text-sm border border-slate-200 bg-white text-slate-600 hover:border-slate-300 flex items-center justify-center gap-2 transition-all">
+                  💼 Professional Mode
+                </button>
+              </div>
+            </div>
+
+            <!-- Monthly Income / Pocket Money Input -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="sim-income" id="sim-income-label" class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  2. Monthly Pocket Money (₹)
+                </label>
+                <span id="sim-preset-hint" class="text-xs font-semibold text-brand-600">Default: ₹8,000</span>
+              </div>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 font-display font-bold text-slate-400 text-lg">₹</span>
+                <input type="number" id="sim-income" value="8000" min="500" max="1000000" step="500" oninput="updateSimulator()" class="w-full pl-9 pr-4 py-3.5 rounded-xl bg-white border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none font-display font-bold text-lg text-navy-900" />
+              </div>
+              <input type="range" id="sim-income-slider" min="2000" max="100000" step="500" value="8000" oninput="syncSliderIncome(this.value)" class="w-full mt-3 accent-brand-600 cursor-pointer" />
+            </div>
+
+            <!-- Add Sample Expense -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/90 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">3. Log a Sample Expense Today</span>
+                <button onclick="resetSimExpenses()" class="text-xs font-semibold text-rose-600 hover:underline">Reset Logs</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                <select id="sim-exp-cat" class="sm:col-span-5 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-navy-900 outline-none focus:border-brand-600">
+                  <option value="Food & Chai">🍔 Food & Chai</option>
+                  <option value="Travel / Metro">🚇 Travel / Metro</option>
+                  <option value="Hostel / Rent">🏠 Hostel / Rent</option>
+                  <option value="Shopping / UPI">🛍️ Shopping / UPI</option>
+                </select>
+                <div class="sm:col-span-4 relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-sm">₹</span>
+                  <input type="number" id="sim-exp-amt" placeholder="250" value="250" min="1" class="w-full pl-7 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold text-navy-900 outline-none focus:border-brand-600" />
+                </div>
+                <button onclick="addSimExpense()" class="sm:col-span-3 bg-navy-900 hover:bg-brand-600 text-white font-bold text-sm py-2.5 px-3 rounded-xl transition-colors">
+                  + Log
+                </button>
+              </div>
+              <!-- Logged Expense Pills -->
+              <div id="sim-expense-list" class="flex flex-wrap gap-2 pt-1">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Live Output Dashboard -->
+          <div class="lg:col-span-6 flex flex-col justify-between bg-white rounded-2xl p-6 border border-slate-200 shadow-card space-y-6">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-3 py-1 rounded-lg">
+                  Recommended SpendSutra Plan
+                </span>
+                <span id="sim-rule-badge" class="text-xs font-semibold text-slate-500">
+                  60% Needs • 25% Wants • 15% Save
+                </span>
+              </div>
+
+              <!-- 3 Allocation Cards -->
+              <div class="grid grid-cols-3 gap-3 mb-6">
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70">
+                  <div class="text-[11px] font-semibold text-slate-500">Needs & Bills</div>
+                  <div id="sim-alloc-needs" class="font-display font-extrabold text-lg sm:text-xl text-navy-900 mt-0.5">₹4,800</div>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70">
+                  <div class="text-[11px] font-semibold text-slate-500">Wants & Fun</div>
+                  <div id="sim-alloc-wants" class="font-display font-extrabold text-lg sm:text-xl text-navy-900 mt-0.5">₹2,000</div>
+                </div>
+                <div class="bg-emerald-50 rounded-xl p-3.5 border border-emerald-200/80">
+                  <div class="text-[11px] font-semibold text-emerald-800">Target Savings</div>
+                  <div id="sim-alloc-save" class="font-display font-extrabold text-lg sm:text-xl text-emeraldAccent-600 mt-0.5">₹1,200</div>
+                </div>
+              </div>
+
+              <!-- Spendable Balance & Safe Daily Limit -->
+              <div class="bg-gradient-to-br from-navy-900 to-brand-900 rounded-2xl p-5 text-white space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs text-slate-300">Remaining Spendable Budget (After Savings)</div>
+                    <div id="sim-remaining" class="font-display font-extrabold text-3xl text-white mt-0.5">₹6,550</div>
+                  </div>
+                  <div class="bg-white/10 px-3.5 py-2 rounded-xl text-right">
+                    <div class="text-[11px] text-teal-200 font-medium">Safe Daily Limit (30d)</div>
+                    <div id="sim-daily-limit" class="font-display font-extrabold text-xl text-teal-300">₹218 / day</div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs text-slate-300 mb-1.5">
+                    <span>Logged Expenses: <strong id="sim-total-spent" class="text-white">₹250</strong></span>
+                    <span id="sim-health-status" class="text-emerald-300 font-semibold">Healthy Cushion ✓</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
+                    <div id="sim-bar" class="h-full bg-teal-400 rounded-full transition-all duration-300" style="width: 4%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actionable Tip -->
+            <div class="flex items-start gap-3 bg-brand-50/80 border border-brand-200/70 rounded-xl p-3.5 text-xs text-navy-800">
+              <i data-lucide="lightbulb" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+              <p id="sim-tip-text">
+                <strong>SpendSutra Tip:</strong> Locking ₹1,200 into your savings goal on Day 1 ensures you save ₹14,400 this year without feeling broke!
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. EARLY ACCESS & VALIDATION PILOT SIGNUP + FOOTER
+  ========================================================== -->
+  <section id="pilot-signup" class="py-16 sm:py-24 bg-navy-900 text-white relative overflow-hidden">
+    <div class="absolute inset-0 rupee-pattern opacity-20 pointer-events-none"></div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="bg-navy-800/90 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          
+          <!-- Left Pitch & Validation Context -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 border border-brand-400/30 text-teal-300 text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-teal-400 animate-ping"></span>
+              Phase 1 Validation Pilot • 500–1,000 Users
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Be among the first 500 users to shape SpendSutra.
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              We're launching our closed campus & early-career pilot across Delhi NCR. Pilot members get <strong class="text-white">3 months of Plus access free</strong> and help validate features before our public rollout.
+            </p>
+            <div class="space-y-2.5 pt-2 text-xs sm:text-sm text-slate-300">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="check-circle" class="w-4 h-4 text-teal-400 shrink-0"></i>
+                <span>Built for 2.8–3.5 Cr digitally active students & young professionals</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="check-circle" class="w-4 h-4 text-teal-400 shrink-0"></i>
+                <span>Zero spam, consent-first & Digital Personal Data Protection (DPDP) ready</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="check-circle" class="w-4 h-4 text-teal-400 shrink-0"></i>
+                <span>Open for college societies & corporate wellness partnerships</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Waitlist Form -->
+          <div class="lg:col-span-6">
+            <form id="waitlist-form" onsubmit="handleWaitlistSubmit(event)" class="bg-white text-navy-900 rounded-2xl p-6 sm:p-7 shadow-xl space-y-4">
+              <h3 class="font-bold text-xl text-navy-900">Join Early Access & Pilot</h3>
+              
+              <div>
+                <label for="wl-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Full Name *</label>
+                <input type="text" id="wl-name" required placeholder="e.g., Rahul Sharma / Priya Verma" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-medium" />
+              </div>
+
+              <div>
+                <label for="wl-contact" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Email or WhatsApp Phone *</label>
+                <input type="text" id="wl-contact" required placeholder="rahul@college.edu or +91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-medium" />
+              </div>
+
+              <div>
+                <label for="wl-role" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">I am joining as a *</label>
+                <select id="wl-role" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-600 focus:bg-white outline-none text-sm font-semibold text-navy-900">
+                  <option value="Student">🎓 College Student (18–25)</option>
+                  <option value="Young Professional">💼 Young Professional (22–35)</option>
+                  <option value="College or Corporate Wellness Partner">🤝 College / Corporate Wellness Partner</option>
+                </select>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-brand-600 to-emeraldAccent-600 hover:from-brand-700 hover:to-emeraldAccent-700 text-white font-bold text-sm shadow-lg shadow-brand-600/25 transition-all flex items-center justify-center gap-2">
+                <span>Reserve My Pilot Spot</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+
+              <p class="text-[11px] text-center text-slate-400">
+                By joining, you consent to receive pilot onboarding updates. Protected under India's DPDP framework.
+              </p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-400 py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-white font-display font-extrabold text-lg">
+            ₹
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-lg text-white">Spend<span class="text-brand-400">Sutra</span></span>
+            <p class="text-xs text-slate-400">Your money, your goals, your control.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-6 text-xs font-medium">
+          <a href="#problem" class="hover:text-white transition-colors">Problem</a>
+          <a href="#two-modes" class="hover:text-white transition-colors">Two Modes</a>
+          <a href="#features" class="hover:text-white transition-colors">Features</a>
+          <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+          <a href="#simulator" class="hover:text-white transition-colors">Budget Calculator</a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>
+          Founded & Pitched by <strong class="text-slate-300">Satyam Kumar</strong> • PGDM 2026–28, GLBIMR (Entrepreneurship-I Business Idea Pitch).
+        </p>
+        <p class="flex items-center gap-1.5 text-slate-400">
+          <i data-lucide="lock" class="w-3.5 h-3.5 text-brand-400"></i>
+          <span>Ad-Free • Consent-First • DPDP Compliant</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CONFIRMATION MODAL (REPLACES ANY ALERT/CONFIRM)
+  ========================================================== -->
+  <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-slate-200 fade-up">
+      <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emeraldAccent-600 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="party-popper" class="w-8 h-8"></i>
+      </div>
+      <h3 class="font-display font-extrabold text-2xl text-navy-900 mb-2">You're on the Pilot List! 🎉</h3>
+      <p id="modal-message" class="text-sm text-slate-600 leading-relaxed mb-6">
+        Welcome aboard! Your spot for the 500-user SpendSutra pilot is reserved.
+      </p>
+      <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 text-xs text-slate-600 mb-6">
+        <strong>Early Access Perk:</strong> 3 months of <span id="modal-perk" class="text-brand-700 font-bold">Student Plus</span> unlocked on launch day.
+      </div>
+      <button onclick="closeConfirmationModal()" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-brand-600 text-white font-bold text-sm transition-colors">
+        Back to SpendSutra
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE JAVASCRIPT LOGIC
+  ========================================================== -->
+  <script>
+    // Initialize Lucide Icons on DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      setHeroMode('student');
+      switchInnovationMode('student');
+      updateSimulator();
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // ---------------------------------------------------------
+    // 1. HERO APP MOCKUP LIVE MODE SWITCHER
+    // ---------------------------------------------------------
+    const heroData = {
+      student: {
+        modeLabel: 'Student Pocket-Money Mode',
+        daysLeft: '12 days left',
+        balance: '₹3,450',
+        daily: '₹287 / day',
+        spentText: 'Spent: ₹4,550 of ₹8,000',
+        pct: '57%',
+        alertBoxClass: 'flex items-start gap-2.5 bg-amber-50 border border-amber-200/80 rounded-xl p-3 text-xs text-amber-900',
+        alertText: '<strong>Hostel Split Reminder:</strong> Aman owes ₹420 for shared Wi-Fi & snacks. Tap to settle.',
+        categories: [
+          { name: 'Canteen & Late-Night Food', amt: '₹2,100', pct: '46%', color: 'bg-brand-500' },
+          { name: 'Metro, Auto & Campus Travel', amt: '₹1,150', pct: '25%', color: 'bg-emerald-500' },
+          { name: 'Shared PG & Recharge', amt: '₹1,300', pct: '29%', color: 'bg-teal-500' }
+        ],
+        goalIcon: '🎒',
+        goalTitle: 'Manali Semester Trip',
+        goalSub: '₹2,800 saved of ₹4,000 goal',
+        goalBadge: '70%'
+      },
+      pro: {
+        modeLabel: 'Professional Salary Mode',
+        daysLeft: '14 days left',
+        balance: '₹11,200',
+        daily: '₹800 / day',
+        spentText: 'Allocated: ₹23,800 of ₹35,000',
+        pct: '68%',
+        alertBoxClass: 'flex items-start gap-2.5 bg-teal-50 border border-teal-200/80 rounded-xl p-3 text-xs text-teal-950',
+        alertText: '<strong>Bill & EMI Alert:</strong> Laptop No-Cost EMI (₹2,499) due in 4 days. Already reserved in budget ✓',
+        categories: [
+          { name: 'PG Rent & Electricity', amt: '₹11,500', pct: '48%', color: 'bg-navy-800' },
+          { name: 'Groceries, Zomato & Commute', amt: '₹6,800', pct: '29%', color: 'bg-brand-600' },
+          { name: 'Auto-Saved to Emergency Fund', amt: '₹5,500', pct: '23%', color: 'bg-emerald-500' }
+        ],
+        goalIcon: '🛡️',
+        goalTitle: '3-Month Emergency Fund',
+        goalSub: '₹33,000 saved of ₹60,000 goal',
+        goalBadge: '55%'
+      }
+    };
+
+    function setHeroMode(mode) {
+      const data = heroData[mode];
+      const btnStudent = document.getElementById('hero-btn-student');
+      const btnPro = document.getElementById('hero-btn-pro');
+
+      if (mode === 'student') {
+        btnStudent.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-brand-700 shadow-sm';
+        btnPro.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-navy-900';
+      } else {
+        btnPro.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-brand-700 shadow-sm';
+        btnStudent.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-navy-900';
+      }
+
+      document.getElementById('hero-mode-label').textContent = data.modeLabel;
+      document.getElementById('hero-days-left').textContent = data.daysLeft;
+      document.getElementById('hero-balance').textContent = data.balance;
+      document.getElementById('hero-daily').textContent = data.daily;
+      document.getElementById('hero-spent-text').textContent = data.spentText;
+      document.getElementById('hero-pct-text').textContent = data.pct;
+      document.getElementById('hero-progress-bar').style.width = data.pct;
+
+      const alertBox = document.getElementById('hero-alert-box');
+      alertBox.className = data.alertBoxClass;
+      document.getElementById('hero-alert-text').innerHTML = data.alertText;
+
+      const catContainer = document.getElementById('hero-categories');
+      catContainer.innerHTML = data.categories.map(c => `
+        <div class="bg-white px-3 py-2 rounded-xl border border-slate-200/70">
+          <div class="flex justify-between text-xs mb-1">
+            <span class="font-medium text-slate-700">${c.name}</span>
+            <span class="font-bold text-navy-900">${c.amt}</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c.color} rounded-full" style="width: ${c.pct}"></div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('hero-goal-icon').textContent = data.goalIcon;
+      document.getElementById('hero-goal-title').textContent = data.goalTitle;
+      document.getElementById('hero-goal-sub').textContent = data.goalSub;
+      document.getElementById('hero-goal-badge').textContent = data.goalBadge;
+      lucide.createIcons();
+    }
+
+    // ---------------------------------------------------------
+    // 2. CORE INNOVATION SECTION SWITCHER
+    // ---------------------------------------------------------
+    const innovationData = {
+      student: {
+        badgeText: 'Designed for 80–100 Lakh Indian College Students (Ages 18–25)',
+        headline: '"Make your pocket money last longer."',
+        desc: 'Whether you receive ₹5,000 or ₹12,000 from parents or scholarships, Student Mode prevents the Day-20 cash crunch by separating personal pocket money from shared hostel/PG expenses.',
+        pillars: [
+          { title: 'Pocket-Money Plans', desc: 'Auto-calculates safe daily spending so your money lasts all 30 days.' },
+          { title: 'Hostel & PG Splits', desc: 'Track roommate Wi-Fi, food & outing splits right beside your budget.' },
+          { title: 'Simple Burn Alerts', desc: 'Friendly nudges when weekend spends eat into next week’s canteen budget.' }
+        ],
+        visualHtml: `
+          <div class="flex items-center justify-between border-b border-brand-200/60 pb-3">
+            <div>
+              <div class="text-xs font-bold text-brand-700">Student Snapshot</div>
+              <div class="font-display font-extrabold text-lg text-navy-900">Rahul's ₹8,000 Plan</div>
+            </div>
+            <span class="text-2xl">🎓</span>
+          </div>
+          <div class="space-y-2.5 text-xs">
+            <div class="flex justify-between items-center bg-white p-3 rounded-xl border border-slate-200/70">
+              <span class="font-semibold text-slate-700">🏠 Hostel Mess & PG Share</span>
+              <span class="font-bold text-navy-900">₹3,200</span>
+            </div>
+            <div class="flex justify-between items-center bg-white p-3 rounded-xl border border-slate-200/70">
+              <span class="font-semibold text-slate-700">☕ Daily Pocket Money Pool</span>
+              <span class="font-bold text-brand-600">₹3,600 (₹120/day)</span>
+            </div>
+            <div class="flex justify-between items-center bg-emerald-50 p-3 rounded-xl border border-emerald-200">
+              <span class="font-bold text-emerald-900">🎯 Go-Fest / Course Goal</span>
+              <span class="font-extrabold text-emeraldAccent-600">₹1,200 Saved</span>
+            </div>
+          </div>
+        `
+      },
+      pro: {
+        badgeText: 'Built for 2–2.5 Crore First-Time Salaried Professionals (Ages 22–35)',
+        headline: '"Make your salary last the whole month."',
+        desc: 'Stepping into your first job brings rent, utility bills, EMIs, and lifestyle inflation. Professional Mode structures your salary on payday so your emergency fund and investments grow automatically.',
+        pillars: [
+          { title: 'Smart Salary Planning', desc: 'Guided 50/30/20 or custom salary buckets tailored to Indian metro living.' },
+          { title: 'Rent, Bill & EMI Alerts', desc: 'Never miss a credit card, Wi-Fi, rent, or gadget EMI due date again.' },
+          { title: 'Emergency & SIP Goals', desc: 'Ring-fence 3–6 months of expenses and upskilling funds before spending.' }
+        ],
+        visualHtml: `
+          <div class="flex items-center justify-between border-b border-brand-200/60 pb-3">
+            <div>
+              <div class="text-xs font-bold text-brand-700">Professional Snapshot</div>
+              <div class="font-display font-extrabold text-lg text-navy-900">Priya's ₹35,000 Salary</div>
+            </div>
+            <span class="text-2xl">💼</span>
+          </div>
+          <div class="space-y-2.5 text-xs">
+            <div class="flex justify-between items-center bg-white p-3 rounded-xl border border-slate-200/70">
+              <span class="font-semibold text-slate-700">🏢 Rent, Bills & EMIs (50%)</span>
+              <span class="font-bold text-navy-900">₹17,500</span>
+            </div>
+            <div class="flex justify-between items-center bg-white p-3 rounded-xl border border-slate-200/70">
+              <span class="font-semibold text-slate-700">🍽️ Lifestyle & Dining (30%)</span>
+              <span class="font-bold text-brand-600">₹10,500</span>
+            </div>
+            <div class="flex justify-between items-center bg-emerald-50 p-3 rounded-xl border border-emerald-200">
+              <span class="font-bold text-emerald-900">🛡️ Emergency & SIPs (20%)</span>
+              <span class="font-extrabold text-emeraldAccent-600">₹7,000 Locked</span>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function switchInnovationMode(mode) {
+      const data = innovationData[mode];
+      const tabStudent = document.getElementById('mode-tab-student');
+      const tabPro = document.getElementById('mode-tab-pro');
+
+      if (mode === 'student') {
+        tabStudent.className = 'flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl text-sm font-bold transition-all bg-brand-600 text-white shadow-md';
+        tabPro.className = 'flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-navy-900';
+      } else {
+        tabPro.className = 'flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl text-sm font-bold transition-all bg-navy-900 text-white shadow-md';
+        tabStudent.className = 'flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-navy-900';
+      }
+
+      document.getElementById('inn-badge-text').textContent = data.badgeText;
+      document.getElementById('inn-headline').textContent = data.headline;
+      document.getElementById('inn-desc').textContent = data.desc;
+
+      document.getElementById('inn-pillars').innerHTML = data.pillars.map(p => `
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+          <div class="font-bold text-sm text-navy-900 mb-1">${p.title}</div>
+          <p class="text-xs text-slate-600 leading-relaxed">${p.desc}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('inn-visual-card').innerHTML = data.visualHtml;
+    }
+
+    // ---------------------------------------------------------
+    // 3. PRICING BILLING TOGGLE (MONTHLY VS ANNUAL)
+    // ---------------------------------------------------------
+    let isAnnual = false;
+    function toggleBilling() {
+      isAnnual = !isAnnual;
+      const knob = document.getElementById('billing-knob');
+      const labelMonthly = document.getElementById('label-monthly');
+      const labelAnnual = document.getElementById('label-annual');
+
+      if (isAnnual) {
+        knob.classList.add('translate-x-7');
+        labelAnnual.className = 'text-sm font-bold text-navy-900 flex items-center gap-1.5';
+        labelMonthly.className = 'text-sm font-medium text-slate-500';
+
+        document.getElementById('price-student').textContent = '₹399';
+        document.getElementById('period-student').textContent = '/ year';
+        document.getElementById('subtext-student').textContent = 'Just ₹33.25/month • Save ₹189';
+
+        document.getElementById('price-pro').textContent = '₹799';
+        document.getElementById('period-pro').textContent = '/ year';
+        document.getElementById('subtext-pro').textContent = 'Just ₹66.58/month • Save ₹389';
+      } else {
+        knob.classList.remove('translate-x-7');
+        labelMonthly.className = 'text-sm font-bold text-navy-900';
+        labelAnnual.className = 'text-sm font-medium text-slate-500 flex items-center gap-1.5';
+
+        document.getElementById('price-student').textContent = '₹49';
+        document.getElementById('period-student').textContent = '/ month';
+        document.getElementById('subtext-student').textContent = 'Or ₹399/year (save ₹189)';
+
+        document.getElementById('price-pro').textContent = '₹99';
+        document.getElementById('period-pro').textContent = '/ month';
+        document.getElementById('subtext-pro').textContent = 'Or ₹799/year (save ₹389)';
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 4. INTERACTIVE MINI BUDGET SIMULATOR
+    // ---------------------------------------------------------
+    let simMode = 'student';
+    let simExpenses = [
+      { cat: 'Food & Chai', amt: 250 }
+    ];
+
+    function formatINR(num) {
+      return '₹' + Math.max(0, Math.round(num)).toLocaleString('en-IN');
+    }
+
+    function setSimMode(mode) {
+      simMode = mode;
+      const btnStudent = document.getElementById('sim-mode-student');
+      const btnPro = document.getElementById('sim-mode-pro');
+      const incomeInput = document.getElementById('sim-income');
+      const incomeSlider = document.getElementById('sim-income-slider');
+
+      if (mode === 'student') {
+        btnStudent.className = 'py-3 px-4 rounded-xl font-bold text-sm border-2 border-brand-600 bg-brand-50 text-brand-800 flex items-center justify-center gap-2 transition-all';
+        btnPro.className = 'py-3 px-4 rounded-xl font-bold text-sm border border-slate-200 bg-white text-slate-600 hover:border-slate-300 flex items-center justify-center gap-2 transition-all';
+        document.getElementById('sim-income-label').textContent = '2. Monthly Pocket Money (₹)';
+        document.getElementById('sim-preset-hint').textContent = 'Default: ₹8,000';
+        document.getElementById('sim-rule-badge').textContent = '60% Needs • 25% Wants • 15% Save';
+        incomeInput.value = 8000;
+        incomeSlider.value = 8000;
+        simExpenses = [{ cat: 'Food & Chai', amt: 250 }];
+      } else {
+        btnPro.className = 'py-3 px-4 rounded-xl font-bold text-sm border-2 border-navy-900 bg-slate-100 text-navy-900 flex items-center justify-center gap-2 transition-all';
+        btnStudent.className = 'py-3 px-4 rounded-xl font-bold text-sm border border-slate-200 bg-white text-slate-600 hover:border-slate-300 flex items-center justify-center gap-2 transition-all';
+        document.getElementById('sim-income-label').textContent = '2. Monthly Take-Home Salary (₹)';
+        document.getElementById('sim-preset-hint').textContent = 'Default: ₹35,000';
+        document.getElementById('sim-rule-badge').textContent = '50% Needs • 30% Wants • 20% Save';
+        incomeInput.value = 35000;
+        incomeSlider.value = 35000;
+        simExpenses = [{ cat: 'Hostel / Rent', amt: 11000 }, { cat: 'Food & Chai', amt: 450 }];
+      }
+      updateSimulator();
+    }
+
+    function syncSliderIncome(val) {
+      document.getElementById('sim-income').value = val;
+      updateSimulator();
+    }
+
+    function addSimExpense() {
+      const cat = document.getElementById('sim-exp-cat').value;
+      const amtInput = document.getElementById('sim-exp-amt');
+      const amt = parseFloat(amtInput.value);
+      if (!amt || amt <= 0) return;
+      simExpenses.push({ cat, amt });
+      amtInput.value = '';
+      updateSimulator();
+    }
+
+    function removeSimExpense(index) {
+      simExpenses.splice(index, 1);
+      updateSimulator();
+    }
+
+    function resetSimExpenses() {
+      simExpenses = [];
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      const income = Math.max(0, parseFloat(document.getElementById('sim-income').value) || 0);
+      document.getElementById('sim-income-slider').value = Math.min(100000, income);
+
+      // Allocation splits by mode
+      const ratios = simMode === 'student'
+        ? { needs: 0.60, wants: 0.25, save: 0.15 }
+        : { needs: 0.50, wants: 0.30, save: 0.20 };
+
+      const needsAmt = income * ratios.needs;
+      const wantsAmt = income * ratios.wants;
+      const saveAmt = income * ratios.save;
+
+      document.getElementById('sim-alloc-needs').textContent = formatINR(needsAmt);
+      document.getElementById('sim-alloc-wants').textContent = formatINR(wantsAmt);
+      document.getElementById('sim-alloc-save').textContent = formatINR(saveAmt);
+
+      // Render logged expenses
+      const expListEl = document.getElementById('sim-expense-list');
+      if (simExpenses.length === 0) {
+        expListEl.innerHTML = `<span class="text-xs text-slate-400 italic">No expenses logged yet. Add one above!</span>`;
+      } else {
+        expListEl.innerHTML = simExpenses.map((e, idx) => `
+          <span class="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-200 text-xs font-semibold text-navy-800 px-2.5 py-1 rounded-lg">
+            <span>${e.cat}: ${formatINR(e.amt)}</span>
+            <button onclick="removeSimExpense(${idx})" class="text-slate-400 hover:text-rose-600 font-bold" title="Remove">×</button>
+          </span>
+        `).join('');
+      }
+
+      const totalSpent = simExpenses.reduce((sum, item) => sum + item.amt, 0);
+      const spendableBudget = Math.max(0, income - saveAmt);
+      const remaining = spendableBudget - totalSpent;
+      const dailyLimit = Math.max(0, remaining / 30);
+
+      document.getElementById('sim-remaining').textContent = (remaining < 0 ? '-' : '') + formatINR(Math.abs(remaining));
+      document.getElementById('sim-daily-limit').textContent = formatINR(dailyLimit) + ' / day';
+      document.getElementById('sim-total-spent').textContent = formatINR(totalSpent);
+
+      const pctUsed = spendableBudget > 0 ? Math.min(100, Math.round((totalSpent / spendableBudget) * 100)) : 0;
+      const barEl = document.getElementById('sim-bar');
+      const statusEl = document.getElementById('sim-health-status');
+
+      barEl.style.width = pctUsed + '%';
+      if (remaining < 0) {
+        barEl.className = 'h-full bg-rose-500 rounded-full transition-all duration-300';
+        statusEl.className = 'text-rose-300 font-semibold';
+        statusEl.textContent = 'Over Budget Warning!';
+      } else if (pctUsed > 75) {
+        barEl.className = 'h-full bg-amber-400 rounded-full transition-all duration-300';
+        statusEl.className = 'text-amber-300 font-semibold';
+        statusEl.textContent = 'Watch Daily Pace (' + pctUsed + '% used)';
+      } else {
+        barEl.className = 'h-full bg-teal-400 rounded-full transition-all duration-300';
+        statusEl.className = 'text-emerald-300 font-semibold';
+        statusEl.textContent = 'Healthy Cushion (' + pctUsed + '% used) ✓';
+      }
+
+      const annualSavings = saveAmt * 12;
+      document.getElementById('sim-tip-text').innerHTML = `
+        <strong>SpendSutra Tip:</strong> Locking <strong>${formatINR(saveAmt)}/mo</strong> into your savings goal on Day 1 builds <strong>${formatINR(annualSavings)}</strong> in 12 months—while still leaving you <strong>${formatINR(dailyLimit)}/day</strong> to spend guilt-free!
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // 5. WAITLIST SIGNUP & CONFIRMATION MODAL
+    // ---------------------------------------------------------
+    function selectWaitlistRole(roleName) {
+      const selectEl = document.getElementById('wl-role');
+      if (selectEl) {
+        selectEl.value = roleName;
+      }
+    }
+
+    function handleWaitlistSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('wl-name').value.trim();
+      const role = document.getElementById('wl-role').value;
+
+      const perk = role === 'Young Professional'
+        ? 'Professional Plus (₹99/mo value)'
+        : role === 'College or Corporate Wellness Partner'
+          ? 'Campus / Corporate Wellness Pilot Access'
+          : 'Student Plus (₹49/mo value)';
+
+      document.getElementById('modal-message').innerHTML = `
+        Thank you, <strong class="text-navy-900">${name}</strong>! Your spot as a <strong class="text-brand-700">${role}</strong> in our 500-user SpendSutra pilot is confirmed.
+      `;
+      document.getElementById('modal-perk').textContent = perk;
+
+      const modal = document.getElementById('confirmation-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+
+      document.getElementById('waitlist-form').reset();
+    }
+
+    function closeConfirmationModal() {
+      const modal = document.getElementById('confirmation-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+</body>
+</html>
